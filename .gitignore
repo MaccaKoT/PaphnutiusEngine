@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+# Unreal Engine (project will live here later)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
