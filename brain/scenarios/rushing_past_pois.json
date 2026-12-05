@@ -1,0 +1,9 @@
+{
+  "name": "rushing_past_pois",
+  "description": "The player walks past everything without stopping; she teases once, the limiter keeps her from nagging.",
+  "events": [
+    {"t": 20, "type": "player_behavior", "id": "rushing_past_pois", "details": {"passed_pois": 2}},
+    {"t": 45, "type": "player_behavior", "id": "rushing_past_pois", "details": {"passed_pois": 4}},
+    {"t": 60, "type": "player_behavior", "id": "rushing_past_pois", "details": {"passed_pois": 6}}
+  ]
+}

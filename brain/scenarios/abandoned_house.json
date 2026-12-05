@@ -1,0 +1,8 @@
+{
+  "name": "abandoned_house",
+  "description": "The companion runs ahead and sees a house; first from far away and out of view, then properly.",
+  "events": [
+    {"t": 10, "type": "poi_in_view", "id": "Commentable.Building.Abandoned", "subject": "farmhouse_01", "in_view": false, "distance_m": 35},
+    {"t": 18, "type": "poi_in_view", "id": "Commentable.Building.Abandoned", "subject": "farmhouse_01", "in_view": true, "distance_m": 14}
+  ]
+}

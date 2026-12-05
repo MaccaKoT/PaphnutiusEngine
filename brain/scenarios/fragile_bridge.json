@@ -1,0 +1,9 @@
+{
+  "name": "fragile_bridge",
+  "description": "A wooden bridge comes into view; later a plain prop is seen (should stay silent).",
+  "events": [
+    {"t": 5,  "type": "poi_in_view", "id": "Commentable.Prop.Generic", "subject": "bench_03", "in_view": true, "distance_m": 6},
+    {"t": 20, "type": "poi_in_view", "id": "Commentable.Bridge.Fragile", "subject": "old_bridge", "in_view": true, "distance_m": 12},
+    {"t": 24, "type": "poi_in_view", "id": "Commentable.Bridge.Fragile", "subject": "old_bridge", "in_view": true, "distance_m": 8}
+  ]
+}

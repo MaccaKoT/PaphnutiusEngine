@@ -1,0 +1,9 @@
+{
+  "name": "cliff_edge",
+  "description": "The player stands at a cliff edge: a short stop is ignored, a long one makes her ask if all is ok.",
+  "events": [
+    {"t": 30, "type": "player_behavior", "id": "idle_at_edge", "subject": "cliff_01", "details": {"duration_s": 3}},
+    {"t": 40, "type": "player_behavior", "id": "idle_at_edge", "subject": "cliff_01", "details": {"duration_s": 12}},
+    {"t": 55, "type": "player_behavior", "id": "idle_at_edge", "subject": "cliff_01", "details": {"duration_s": 27}}
+  ]
+}
