@@ -1,0 +1,8 @@
+{
+  "name": "wind_rising",
+  "description": "Ambient event: a faint breeze is ignored, then the wind picks up.",
+  "events": [
+    {"t": 15, "type": "ambient", "id": "wind_rising", "details": {"intensity": 0.3}},
+    {"t": 60, "type": "ambient", "id": "wind_rising", "details": {"intensity": 0.9}}
+  ]
+}

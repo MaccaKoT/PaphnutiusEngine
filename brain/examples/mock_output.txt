@@ -1,0 +1,41 @@
+# MOCK MODE: lines below come from a fixed offline table, NOT from Grok.
+
+== walk_mix: A short mixed walk: shows silence, cooldowns, the phrases-per-minute limit and the memory working together.
+[t=   5.0s] ambient:wind_rising                              SAY (mock, score 0.48)
+             "The wind is getting stronger. It's so fresh."  emotion=calm gesture=hug_self look_at=horizon
+[t=   9.0s] poi_in_view:Commentable.Bridge.Fragile           silent: min gap 8.0s since the last phrase
+[t=  20.0s] poi_in_view:Commentable.Bridge.Fragile           SAY (mock, score 0.80)
+             "This bridge looks fragile. Want me to try first?"  emotion=worried gesture=point look_at=subject
+[t=  32.0s] poi_in_view:Commentable.Landmark.Viewpoint       silent: 'poi' cooldown (25.0s)
+[t=  45.0s] player_behavior:idle_at_edge                     SAY (mock, score 0.98)
+             "Hey, is everything alright? You've been quiet for a while."  emotion=worried gesture=lean_in look_at=player
+[t=  50.0s] poi_in_view:Commentable.Building.Abandoned       silent: phrases-per-minute limit (3) reached
+[t=  70.0s] player_behavior:rushing_past_pois                silent: 'behavior' cooldown (45.0s)
+
+== cliff_edge: The player stands at a cliff edge: a short stop is ignored, a long one makes her ask if all is ok.
+[t=  30.0s] player_behavior:idle_at_edge                     silent: duration_s=3 is below 8.0
+[t=  40.0s] player_behavior:idle_at_edge                     SAY (mock, score 0.94)
+             "Hey, is everything alright? You've been quiet for a while."  emotion=worried gesture=lean_in look_at=player
+[t=  55.0s] player_behavior:idle_at_edge                     silent: 'behavior' cooldown (45.0s)
+
+== fragile_bridge: A wooden bridge comes into view; later a plain prop is seen (should stay silent).
+[t=   5.0s] poi_in_view:Commentable.Prop.Generic             silent: score 0.25 below threshold 0.45
+[t=  20.0s] poi_in_view:Commentable.Bridge.Fragile           SAY (mock, score 0.75)
+             "This bridge looks fragile. Want me to try first?"  emotion=worried gesture=point look_at=subject
+[t=  24.0s] poi_in_view:Commentable.Bridge.Fragile           silent: min gap 8.0s since the last phrase
+
+== abandoned_house: The companion runs ahead and sees a house; first from far away and out of view, then properly.
+[t=  10.0s] poi_in_view:Commentable.Building.Abandoned       silent: score 0.16 below threshold 0.45
+[t=  18.0s] poi_in_view:Commentable.Building.Abandoned       SAY (mock, score 0.70)
+             "I think that house is abandoned. Come over here!"  emotion=excited gesture=beckon look_at=subject
+
+== wind_rising: Ambient event: a faint breeze is ignored, then the wind picks up.
+[t=  15.0s] ambient:wind_rising                              silent: score 0.18 below threshold 0.45
+[t=  60.0s] ambient:wind_rising                              SAY (mock, score 0.54)
+             "The wind is getting stronger. It's so fresh."  emotion=calm gesture=hug_self look_at=horizon
+
+== rushing_past_pois: The player walks past everything without stopping; she teases once, the limiter keeps her from nagging.
+[t=  20.0s] player_behavior:rushing_past_pois                silent: passed_pois=2 is below 3
+[t=  45.0s] player_behavior:rushing_past_pois                SAY (mock, score 0.78)
+             "You know we're out for a walk, not at work, right?"  emotion=teasing gesture=shrug look_at=player
+[t=  60.0s] player_behavior:rushing_past_pois                silent: 'behavior' cooldown (45.0s)

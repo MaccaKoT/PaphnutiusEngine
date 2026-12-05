@@ -1,0 +1,13 @@
+{
+  "name": "walk_mix",
+  "description": "A short mixed walk: shows silence, cooldowns, the phrases-per-minute limit and the memory working together.",
+  "events": [
+    {"t": 5,  "type": "ambient", "id": "wind_rising", "details": {"intensity": 0.8}},
+    {"t": 9,  "type": "poi_in_view", "id": "Commentable.Bridge.Fragile", "subject": "old_bridge", "distance_m": 9},
+    {"t": 20, "type": "poi_in_view", "id": "Commentable.Bridge.Fragile", "subject": "old_bridge", "distance_m": 4},
+    {"t": 32, "type": "poi_in_view", "id": "Commentable.Landmark.Viewpoint", "subject": "hill_view", "distance_m": 15},
+    {"t": 45, "type": "player_behavior", "id": "idle_at_edge", "subject": "cliff_01", "details": {"duration_s": 15}},
+    {"t": 50, "type": "poi_in_view", "id": "Commentable.Building.Abandoned", "subject": "farmhouse_01", "distance_m": 10},
+    {"t": 70, "type": "player_behavior", "id": "rushing_past_pois", "details": {"passed_pois": 5}}
+  ]
+}
